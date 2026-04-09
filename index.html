@@ -1,0 +1,216 @@
+[index.html]
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PizzaPalate | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+</head>
+<body class="bg-[#FAFAF9] text-stone-900 font-sans">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-[#FAFAF9]/80 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter text-orange-600 flex items-center gap-2">
+                <i data-lucide="pizza"></i> PizzaPalate
+            </div>
+            <div id="user-profile" class="text-sm font-medium text-stone-600">Loading profile...</div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <h1 class="text-4xl font-bold mb-8">Work Dashboard</h1>
+        
+        <!-- Stats Grid -->
+        <div id="stats-container" class="grid md:grid-cols-4 gap-6 mb-12">
+            <!-- Stats will be injected here -->
+        </div>
+
+        <!-- Task List -->
+        <section class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+            <h2 class="text-2xl font-bold mb-6">Active Tasks</h2>
+            <div id="task-list" class="space-y-4">
+                <!-- Tasks will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Mock Data based on PostgreSQL Schema
+        const mockData = {
+            user: { full_name: "Artisan Chef", email: "chef@pizzapalate.com" },
+            stats: { total_projects: 3, total_tasks: 12, completed_tasks: 8, progress_percentage: 66.67 },
+            tasks: [
+                { title: "Source San Marzano Tomatoes", is_completed: true, priority: 3 },
+                { title: "72h Dough Fermentation Test", is_completed: false, priority: 3 },
+                { title: "Clean Wood-Fired Oven", is_completed: true, priority: 2 },
+                { title: "Design New Seasonal Menu", is_completed: false, priority: 1 }
+            ]
+        };
+
+        // Mock Fetch Implementation
+        const fetchDashboardData = async () => {
+            return new Promise((resolve) => setTimeout(() => resolve(mockData), 500));
+        };
+
+        // UI Injection
+        async function initDashboard() {
+            const data = await fetchDashboardData();
+            
+            // Render Profile
+            document.getElementById('user-profile').innerText = `Welcome, ${data.user.full_name}`;
+
+            // Render Stats
+            const statsContainer = document.getElementById('stats-container');
+            statsContainer.innerHTML = `
+                <div class="p-6 bg-white border rounded-2xl">
+                    <p class="text-stone-500 text-sm">Projects</p>
+                    <p class="text-3xl font-bold">${data.stats.total_projects}</p>
+                </div>
+                <div class="p-6 bg-white border rounded-2xl">
+                    <p class="text-stone-500 text-sm">Total Tasks</p>
+                    <p class="text-3xl font-bold">${data.stats.total_tasks}</p>
+                </div>
+                <div class="p-6 bg-white border rounded-2xl">
+                    <p class="text-stone-500 text-sm">Completed</p>
+                    <p class="text-3xl font-bold text-orange-600">${data.stats.completed_tasks}</p>
+                </div>
+                <div class="p-6 bg-orange-600 text-white rounded-2xl">
+                    <p class="text-orange-100 text-sm">Overall Progress</p>
+                    <p class="text-3xl font-bold">${data.stats.progress_percentage}%</p>
+                </div>
+            `;
+
+            // Render Tasks
+            const taskList = document.getElementById('task-list');
+            taskList.innerHTML = data.tasks.map(task => `
+                <div class="flex items-center justify-between p-4 bg-stone-50 rounded-xl border border-stone-100">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${task.is_completed ? 'checked' : ''} class="w-5 h-5 accent-orange-600">
+                        <span class="${task.is_completed ? 'line-through text-stone-400' : 'font-medium'}">${task.title}</span>
+                    </div>
+                    <span class="text-xs font-bold px-2 py-1 rounded-full ${task.priority === 3 ? 'bg-red-100 text-red-600' : 'bg-stone-200'}">
+                        ${task.priority === 3 ? 'HIGH' : 'NORMAL'}
+                    </span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        initDashboard();
+    </script>
+</body>
+</html>
+```
+[index.html]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PizzaPalate | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.js"></script>
+</head>
+<body class="bg-[#FAFAF9] text-stone-900 font-sans">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-[#FAFAF9]/80 border-b border-stone-200">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter text-orange-600 flex items-center gap-2">
+                <i data-lucide="pizza"></i> PizzaPalate
+            </div>
+            <div id="user-profile" class="text-sm font-medium text-stone-600">Loading profile...</div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <main class="max-w-7xl mx-auto px-8 py-12">
+        <h1 class="text-4xl font-bold mb-8">Work Dashboard</h1>
+        
+        <!-- Stats Grid -->
+        <div id="stats-container" class="grid md:grid-cols-4 gap-6 mb-12">
+            <!-- Stats will be injected here -->
+        </div>
+
+        <!-- Task List -->
+        <section class="bg-white p-8 rounded-3xl border border-stone-200 shadow-sm">
+            <h2 class="text-2xl font-bold mb-6">Active Tasks</h2>
+            <div id="task-list" class="space-y-4">
+                <!-- Tasks will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Mock Data based on PostgreSQL Schema
+        const mockData = {
+            user: { full_name: "Artisan Chef", email: "chef@pizzapalate.com" },
+            stats: { total_projects: 3, total_tasks: 12, completed_tasks: 8, progress_percentage: 66.67 },
+            tasks: [
+                { title: "Source San Marzano Tomatoes", is_completed: true, priority: 3 },
+                { title: "72h Dough Fermentation Test", is_completed: false, priority: 3 },
+                { title: "Clean Wood-Fired Oven", is_completed: true, priority: 2 },
+                { title: "Design New Seasonal Menu", is_completed: false, priority: 1 }
+            ]
+        };
+
+        // Mock Fetch Implementation
+        const fetchDashboardData = async () => {
+            return new Promise((resolve) => setTimeout(() => resolve(mockData), 500));
+        };
+
+        // UI Injection
+        async function initDashboard() {
+            const data = await fetchDashboardData();
+            
+            // Render Profile
+            document.getElementById('user-profile').innerText = `Welcome, ${data.user.full_name}`;
+
+            // Render Stats
+            const statsContainer = document.getElementById('stats-container');
+            statsContainer.innerHTML = `
+                <div class="p-6 bg-white border rounded-2xl">
+                    <p class="text-stone-500 text-sm">Projects</p>
+                    <p class="text-3xl font-bold">${data.stats.total_projects}</p>
+                </div>
+                <div class="p-6 bg-white border rounded-2xl">
+                    <p class="text-stone-500 text-sm">Total Tasks</p>
+                    <p class="text-3xl font-bold">${data.stats.total_tasks}</p>
+                </div>
+                <div class="p-6 bg-white border rounded-2xl">
+                    <p class="text-stone-500 text-sm">Completed</p>
+                    <p class="text-3xl font-bold text-orange-600">${data.stats.completed_tasks}</p>
+                </div>
+                <div class="p-6 bg-orange-600 text-white rounded-2xl">
+                    <p class="text-orange-100 text-sm">Overall Progress</p>
+                    <p class="text-3xl font-bold">${data.stats.progress_percentage}%</p>
+                </div>
+            `;
+
+            // Render Tasks
+            const taskList = document.getElementById('task-list');
+            taskList.innerHTML = data.tasks.map(task => `
+                <div class="flex items-center justify-between p-4 bg-stone-50 rounded-xl border border-stone-100">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${task.is_completed ? 'checked' : ''} class="w-5 h-5 accent-orange-600">
+                        <span class="${task.is_completed ? 'line-through text-stone-400' : 'font-medium'}">${task.title}</span>
+                    </div>
+                    <span class="text-xs font-bold px-2 py-1 rounded-full ${task.priority === 3 ? 'bg-red-100 text-red-600' : 'bg-stone-200'}">
+                        ${task.priority === 3 ? 'HIGH' : 'NORMAL'}
+                    </span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        initDashboard();
+    </script>
+</body>
+</html>
